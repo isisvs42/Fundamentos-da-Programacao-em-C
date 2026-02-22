@@ -35,17 +35,13 @@ int main(){
     salvar_arquivo_texto(impares, T, "impares.txt","IMPARES");
     salvar_arquivo_texto(intercalado, T*2, "intercalado.txt", "INTERCALADO");
 
-    free(intercalado); // alteração que fiz agora (21h31, 10/12/2025), nn fiz isso durante a prova
+    free(intercalado);
 
     return 0;
 }
 
 int gerador_de_numeros(int limite_superior, int limite_inferior){
-    return rand() % (limite_superior - limite_inferior + 1) + limite_inferior; //gera números de 0 a 500
-    /*
-    antes tava:
-        return rand() % 501;
-    */
+    return rand() % (limite_superior - limite_inferior + 1) + limite_inferior;
 }
 
 void preenchedor_de_vetor(int* vetor, bool par){
