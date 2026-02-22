@@ -1,34 +1,31 @@
-1. Escreva um programa para fazer a intercalação (alternância) de dados de dois vetores, sendo um
-com números pares e outro com números ímpares. O vetor de pares e o vetor de ímpares devem ser alocados
-estaticamente com tamanho 100. O vetor resultado da intercalação deverá ser alocado dinamicamente e seu
-conteúdo será um valor par, um valor ímpar, um valor par, um valor ímpar e assim sucessivamente até o final do
-vetor. O programa deverá ter as seguintes funções:
+Exercício 1
 
-a. Para gerar números aleatórios no intervalo de x a y.
+Escreva um programa para realizar a intercalação alternada de dados de dois vetores, sendo um composto por números pares e outro por números ímpares.
 
-b. Para preencher os vetores de pares e ímpares. Esta função deverá receber como parâmetro o vetor a ser
-preenchido (pares ou ímpares) e o tipo de número (par ou ímpar) a ser inserido no vetor.
+O vetor de pares e o vetor de ímpares devem ser alocados estaticamente com tamanho 100. O vetor resultante da intercalação deverá ser alocado dinamicamente e deverá armazenar os valores de forma alternada, ou seja, um número par, um número ímpar, um número par, um número ímpar, e assim sucessivamente até o final do vetor.
 
-c. Para mostrar o vetor de números pares e de números ímpares.
+O programa deverá conter as seguintes funções:
 
-d. Para intercalar o vetor de pares com o vetor de ímpares, ou seja, esta função irá armazenar em um
-terceiro vetor, alocado dinamicamente, um número par e um número ímpar até o tamanho dos vetores
-de pares e de ímpares.
+* Função para gerar números aleatórios no intervalo de x a y.
+* Função para preencher os vetores de pares e ímpares. Esta função deverá receber como parâmetro o vetor a ser preenchido e o tipo de número (par ou ímpar) a ser inserido.
+* Função para exibir o conteúdo dos vetores de números pares e de números ímpares.
+* Função para intercalar os vetores de pares e ímpares em um terceiro vetor alocado dinamicamente.
+* Função para salvar os dados dos vetores em arquivos do tipo texto. Esta função deverá receber como parâmetros o vetor a ser armazenado, o tamanho do vetor, o nome do arquivo a ser criado e uma mensagem informativa que deverá constar no início do arquivo indicando se os dados são pares, ímpares ou intercalados. Os números deverão ser gravados no arquivo linha a linha.
 
-e. Uma função para salvar os dados dos vetores em arquivos do tipo texto. Esta função deverá ter os
-seguintes parâmetros: o vetor que será armazenado, o tamanho do vetor, o nome do arquivo a ser criado 
-e uma mensagem de texto que deverá aparecer no início do arquivo informando se os dados são pares,
-ímpares ou intercalados. Os dados (números) deverão ser salvos no arquivo linha a linha.
+Restrições:
 
-Restrições: Todas as funções devem ser parametrizadas e com retorno de valor quando necessário. Os três
-vetores devem estar declarados localmente na função main(). Todas as operações sobre os vetores deverão ser
-realizadas com aritmética de ponteiros. Não é permitido o uso de variáveis globais.
+* Todas as funções devem ser parametrizadas e possuir retorno quando necessário.
+* Os três vetores devem estar declarados localmente na função main.
+* Todas as operações sobre os vetores deverão ser realizadas utilizando aritmética de ponteiros.
+* Não é permitido o uso de variáveis globais.
 
-2. Escreva um programa para manipular uma lista encadeada com dados das maiores economias do
-mundo. Por exemplo, as oito maiores economias do mundo são: Estados Unidos – US$ 30,6 trilhões; China - US$
-19,4 trilhões; Alemanha - US$ 5,01 trilhões; Japão - US$ 4,28 trilhões; Índia - US$ 4,13 trilhões; Reino Unido - US$
-3,96 trilhões; França - US$ 3,36 trilhões; Itália - US$ 2,54 trilhões. A struct que modela os dados deve ser da
-seguinte forma:
+---
+
+Exercício 2
+
+Escreva um programa para manipular uma lista encadeada contendo dados das maiores economias do mundo. Como referência, podem ser consideradas as seguintes economias: Estados Unidos, China, Alemanha, Japão, Índia, Reino Unido, França e Itália.
+
+A estrutura que modela os dados deverá seguir o formato:
 
 struct PIB_Pais {
 string nome;
@@ -36,21 +33,104 @@ float PIB_nominal;
 struct PIB_Pais *proximo;
 };
 
-O programa deverá ter as seguintes funções:
+O programa deverá conter as seguintes funções:
 
-a) Menu com as seguintes opções: 1) Cadastrar país; 2) Listar países cadastrados; 3) Mostrar dados
-dos países com PIB nominal no intervalo de x a y; 4) Sair do programa.
+* Função de menu com as opções: cadastrar país, listar países cadastrados, mostrar dados dos países com PIB nominal no intervalo de x a y e sair do programa.
+* Função para alocar dinamicamente um registro de país e inseri-lo ao final da lista encadeada.
+* Função para listar todos os países cadastrados.
+* Função para exibir os países cujo PIB nominal esteja dentro de um intervalo fechado entre x e y.
+* Função para salvar os dados da lista em um arquivo binário, cujo nome deverá ser passado como parâmetro.
 
-b) Alocar dinamicamente um registro de um país e inseri-lo na lista encadeada pelo fim.
+Restrições:
 
-c) Listar países cadastrados.
+* O ponteiro para a lista deve estar declarado localmente na função main.
+* Todas as funções devem ser parametrizadas e possuir retorno quando necessário.
+* Ao finalizar o programa pela opção sair, os dados da lista devem ser salvos no arquivo binário.
+* O tipo string deverá ser definido.
+* Não é permitido o uso de variáveis globais.
 
-d) Mostrar dados dos países com PIB nominal entre os valores x e y. (intervalo fechado)
+---
 
-e) Salvar dados da lista em um arquivo binário. O nome do arquivo binário deverá ser passado como
-parâmetro para a função
+Exercício 3
 
-Restrições: O ponteiro para a lista deverá estar declarado localmente na função main(). Todas as funções devem
-ser parametrizadas e com retorno de valor quando necessário. Quando o programa for finalizado (opção 4 do
-menu) os dados da lista encadeada deverão ser salvos no arquivo binário. O tipo string deverá ser definido. Não é
-permitido o uso de variáveis globais.
+Escreva um programa para ler uma matriz 10 x 10 de números inteiros.
+
+O programa deverá conter as seguintes funções:
+
+* Função para gerar números aleatórios a serem inseridos na matriz. A geração poderá ser feita com rand(), utilizando uma semente como srand(time(NULL)) para reduzir repetições. Para limitar o intervalo, utilizar a expressão rand() % x, onde x representa o limite superior do intervalo aberto.
+* Função para contar a quantidade de números ímpares presentes na matriz.
+
+O programa deverá alocar dinamicamente um vetor para armazenar todos os números ímpares encontrados. Após o preenchimento do vetor, deverão ser salvos em um arquivo texto denominado sucessores.txt todos os sucessores dos valores armazenados. O sucessor de um número é o inteiro imediatamente seguinte, por exemplo, o sucessor de 7 é 8 e o sucessor de 100 é 101.
+
+---
+
+Exercício 4
+
+Escreva um programa para manipular uma lista encadeada contendo registros de funcionários de uma empresa.
+
+Cada registro deverá conter:
+
+* Identificação (inteiro)
+* Nome (string)
+* Salário (float)
+
+O programa deverá conter as seguintes funções:
+
+* Criar registro.
+* Inserir registro na lista encadeada, no início ou no fim.
+* Listar todos os registros cadastrados.
+* Salvar todos os registros em um arquivo binário.
+
+---
+
+Exercício 5
+
+Considere os seguintes vetores:
+
+int vetor_a[10] = {1, 7, 9, 10, 34, 25, 100, 89, 99, 4}
+float vetor_b[10] = {3.14, 5.67, 9.98, 100.25, 34.23, 1.75, 3.04, 12.34, 6.75, 10.11}
+
+Escreva um programa para unir os dois vetores em um terceiro vetor, copiando os valores de vetor_a e vetor_b. Toda a manipulação deverá ser realizada por meio de aritmética de ponteiros, não sendo permitido o uso de indexação.
+
+---
+
+Exercício 6
+
+Escreva um programa para ler uma string com no máximo 100 caracteres digitada pelo usuário.
+
+Copie todas as consoantes contidas na string para um vetor de caracteres alocado dinamicamente. O tamanho do vetor deverá depender da quantidade de consoantes encontradas.
+
+Ao final, exiba o conteúdo do vetor na tela e salve as informações em um arquivo texto denominado consoantes.txt.
+
+Toda a manipulação da string e do vetor deverá ser realizada utilizando aritmética de ponteiros.
+
+---
+
+Exercício 7
+
+Considere o programa fornecido em aula para geração de pontos em uma lista encadeada.
+
+O programa, ao ser executado, não apresenta corretamente todos os pontos contidos na lista.
+
+Identifique o problema existente na implementação e reescreva o programa corrigindo a falha.
+
+---
+
+Exercício 8
+
+Escreva um programa para cadastrar produtos em uma lista encadeada.
+
+A estrutura que modela o produto deverá conter:
+
+* Identificação (inteiro)
+* Descrição (string)
+* Valor unitário (float)
+
+O programa deverá conter as seguintes funções:
+
+* Criar novo produto.
+* Inserir produto na lista encadeada, no início ou no fim.
+* Listar todos os produtos cadastrados.
+* Salvar todos os produtos em um arquivo binário denominado dados.bin.
+
+O tipo string deverá ser definido pelo programador.
