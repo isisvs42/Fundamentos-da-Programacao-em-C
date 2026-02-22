@@ -1,0 +1,56 @@
+1. Escreva um programa para fazer a intercalação (alternância) de dados de dois vetores, sendo um
+com números pares e outro com números ímpares. O vetor de pares e o vetor de ímpares devem ser alocados
+estaticamente com tamanho 100. O vetor resultado da intercalação deverá ser alocado dinamicamente e seu
+conteúdo será um valor par, um valor ímpar, um valor par, um valor ímpar e assim sucessivamente até o final do
+vetor. O programa deverá ter as seguintes funções:
+
+a. Para gerar números aleatórios no intervalo de x a y.
+
+b. Para preencher os vetores de pares e ímpares. Esta função deverá receber como parâmetro o vetor a ser
+preenchido (pares ou ímpares) e o tipo de número (par ou ímpar) a ser inserido no vetor.
+
+c. Para mostrar o vetor de números pares e de números ímpares.
+
+d. Para intercalar o vetor de pares com o vetor de ímpares, ou seja, esta função irá armazenar em um
+terceiro vetor, alocado dinamicamente, um número par e um número ímpar até o tamanho dos vetores
+de pares e de ímpares.
+
+e. Uma função para salvar os dados dos vetores em arquivos do tipo texto. Esta função deverá ter os
+seguintes parâmetros: o vetor que será armazenado, o tamanho do vetor, o nome do arquivo a ser criado 
+e uma mensagem de texto que deverá aparecer no início do arquivo informando se os dados são pares,
+ímpares ou intercalados. Os dados (números) deverão ser salvos no arquivo linha a linha.
+
+Restrições: Todas as funções devem ser parametrizadas e com retorno de valor quando necessário. Os três
+vetores devem estar declarados localmente na função main(). Todas as operações sobre os vetores deverão ser
+realizadas com aritmética de ponteiros. Não é permitido o uso de variáveis globais.
+
+2. Escreva um programa para manipular uma lista encadeada com dados das maiores economias do
+mundo. Por exemplo, as oito maiores economias do mundo são: Estados Unidos – US$ 30,6 trilhões; China - US$
+19,4 trilhões; Alemanha - US$ 5,01 trilhões; Japão - US$ 4,28 trilhões; Índia - US$ 4,13 trilhões; Reino Unido - US$
+3,96 trilhões; França - US$ 3,36 trilhões; Itália - US$ 2,54 trilhões. A struct que modela os dados deve ser da
+seguinte forma:
+
+struct PIB_Pais {
+string nome;
+float PIB_nominal;
+struct PIB_Pais *proximo;
+};
+
+O programa deverá ter as seguintes funções:
+
+a) Menu com as seguintes opções: 1) Cadastrar país; 2) Listar países cadastrados; 3) Mostrar dados
+dos países com PIB nominal no intervalo de x a y; 4) Sair do programa.
+
+b) Alocar dinamicamente um registro de um país e inseri-lo na lista encadeada pelo fim.
+
+c) Listar países cadastrados.
+
+d) Mostrar dados dos países com PIB nominal entre os valores x e y. (intervalo fechado)
+
+e) Salvar dados da lista em um arquivo binário. O nome do arquivo binário deverá ser passado como
+parâmetro para a função
+
+Restrições: O ponteiro para a lista deverá estar declarado localmente na função main(). Todas as funções devem
+ser parametrizadas e com retorno de valor quando necessário. Quando o programa for finalizado (opção 4 do
+menu) os dados da lista encadeada deverão ser salvos no arquivo binário. O tipo string deverá ser definido. Não é
+permitido o uso de variáveis globais.
