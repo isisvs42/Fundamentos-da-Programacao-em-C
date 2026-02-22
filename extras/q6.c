@@ -1,33 +1,80 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 
-int main(){
-    int vetor_a[10] = {1, 7, 9, 10, 34, 25, 100, 89, 99, 4};
-    float vetor_b[10] = {3.14, 5.67, 9.98, 100.25, 34.23, 1.75, 3.04, 12.34, 6.75, 10.11};
-    float *vetor_c = NULL;
+int guardar_consoantes(char** consoantes, char *argv[]);
+void mostrar_consoantes(char *consoantes, int tamanho, FILE* fp);
+void exportar_arquivo_texto(char *consoantes, int tamanho);
 
-    // primeiro, copiamos o vetor a
-    for(int i = 0; i < 10; i++){
-        if(!vetor_c){
-            vetor_c = calloc(1, sizeof(float));
-            *vetor_c = *(vetor_a+i);
-        } else {
-            vetor_c = realloc(vetor_c, sizeof(float)*(i+1));
-            *(vetor_c+i) = *(vetor_a+i);
+int main(int argc, char *argv[]){
+    char* consoantes = NULL, letra;
+    int tamanho;
+    
+    if(argc != 2){
+        printf("Erro:\n eh preciso somente um argumento depois de ./(nome do arquivo de execucao)\n exemplo: ./q1 palavra\n");
+        exit(0);
+    }
+
+    printf("Quatidade de argumentos: %i\n", argc);
+    printf("String: %s\n", *(argv+1));
+    printf("Quarta letra da string: %c\n", *( *(argv+1) + 3 ));
+    
+    tamanho = guardar_consoantes(&consoantes, argv);
+    mostrar_consoantes(consoantes, tamanho, stdout);
+
+    exportar_arquivo_texto(consoantes, tamanho);
+
+    free(consoantes);
+
+    return 0;
+}
+
+int guardar_consoantes(char** consoantes, char *argv[]){
+    char letra;
+    int cont = 0;
+
+    for(int i = 0; i < 100; i++){
+
+            letra = *( *(argv+1) + i );
+            
+            if(letra != '\0'){
+
+                letra = tolower(letra); // se for maiúsculo, converte para minúsculo
+
+                if(letra != 'a' && letra != 'e' && letra != 'i' && letra != 'o' && letra != 'u'){
+
+                    if(!consoantes){
+                        *consoantes = calloc(1, sizeof(char));
+                        *(*consoantes) = letra;
+                    } else {
+                        *consoantes = realloc(*consoantes, sizeof(char)*(cont+1));
+                        *(*consoantes+cont) = letra;
+                    }
+
+                    cont++;
+                }
+
+            } else
+                break; // quebra o loop quando chegarmos no \0, o fim da string
         }
-    }
 
-    // agora, o vetor b
-    for(int i = 10; i < 20; i++){
-        vetor_c = realloc(vetor_c, sizeof(float)*(i+1));
-        *(vetor_c+i) = *(vetor_b+(i-10));
-    }
+    return cont;
+}
 
-    printf("Vetor C: ");
-    for(int i = 0; i < 20; i++){
-        //printf("%i\n", i);
-        printf("%.2f ", *(vetor_c+i));
+void mostrar_consoantes(char *consoantes, int tamanho, FILE* fp){
+    fprintf(fp, "Consoantes: ");
+    for(int i = 0; i < tamanho; i++){
+        fprintf(fp, "%c ", *(consoantes+i));
     }
-    printf("\n");
+    fprintf(fp, "\n");
+}
 
+void exportar_arquivo_texto(char *consoantes, int tamanho){
+    FILE *fp = NULL;
+
+    fp = fopen("consoantes.txt", "w");
+
+    mostrar_consoantes(consoantes, tamanho, fp);
+
+    fclose(fp);
 }

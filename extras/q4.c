@@ -1,113 +1,187 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include <time.h>
 #include <stdlib.h>
+#include <string.h>
 
-#define LINHAS      10
-#define COLUNAS     10
+#define T_STR 30
 
-int gerador_de_numeros();
-void criador_de_matriz(int matriz[LINHAS][COLUNAS]);
-void mostrador_de_matriz(int matriz[LINHAS][COLUNAS]);
-int contador_de_impares(int matriz[LINHAS][COLUNAS]);
-void guardar_impares_num_vetor(int **vetor, int matriz[LINHAS][COLUNAS]);
-void mostrar_vetor(int *vetor, int impares);
-void sucessores_txt(int* vetor, int impares);
+typedef char string[T_STR];
+
+typedef struct funcionario {
+    unsigned int identificacao;
+    string nome;
+    float salario;
+    struct funcionario *proximo;
+} funcionario_t;
+
+int menu();
+void retirar_enter(char* str);
+funcionario_t* novo_funcionario();
+funcionario_t* funcionario_final(funcionario_t* lista);
+void inserir_funcionario(funcionario_t* funcionario, funcionario_t** lista, bool pelo_inicio);
+void listar_funcionarios(funcionario_t *lista, FILE* fp);
+void salvar_arquivo_bin(funcionario_t* lista);
+void ler_arquivo_bin(funcionario_t** lista);
 
 int main(){
+
     srand(time(NULL));
 
-    int matriz[LINHAS][COLUNAS], impares;
-    int *vetor = NULL;
-    
-    criador_de_matriz(matriz);
-    mostrador_de_matriz(matriz);
+    funcionario_t *lista = NULL, *funcionario = NULL;
+    int opc;
 
-    impares = contador_de_impares(matriz);
-    printf("Essa matriz possui %i impares.\n", impares);
+    ler_arquivo_bin(&lista);
 
-    guardar_impares_num_vetor(&vetor, matriz);
-    mostrar_vetor(vetor, impares);
+    do {
+        opc = menu();
+        
+        switch(opc){
+            case 0:
+                printf("Encerrando...\n");
+                salvar_arquivo_bin(lista);
+                break;
+            
+            case 1:
+                inserir_funcionario(novo_funcionario(), &lista, true);
+                break;
 
-    sucessores_txt(vetor, impares);
+            case 2:
+                listar_funcionarios(lista, stdout);
+                break;
 
-    free(vetor);
+            default:
+        }
+    } while (opc);
 
     return 0;
 }
 
-int gerador_de_numeros(){
-    return rand() % 100;
-}
+int menu(){
+    int opc;
 
-void criador_de_matriz(int matriz[LINHAS][COLUNAS]){
-    for(int i = 0; i < LINHAS; i++){
-        for(int j = 0; j < COLUNAS; j++){
-            *(*(matriz+i)+j) = gerador_de_numeros();
-        }
-    }
-}
-
-void mostrador_de_matriz(int matriz[LINHAS][COLUNAS]){
-    for(int i = 0; i < LINHAS; i++){
-        for(int j = 0; j < COLUNAS; j++){
-            printf("%02i ", *(*(matriz+i)+j));
-        }
-        printf("\n");
-    }
-}
-
-int contador_de_impares(int matriz[LINHAS][COLUNAS]){
-    int impares = 0;
-    for(int i = 0; i < LINHAS; i++){
-        for(int j = 0; j < COLUNAS; j++){
-            if(*(*(matriz+i)+j) % 2)
-                impares++;
-        }
-    }
-    return impares;
-}
-
-void guardar_impares_num_vetor(int **vetor, int matriz[LINHAS][COLUNAS]){
-    int impar, impares = 0;
-
-    for(int i = 0; i < LINHAS; i++){
-
-        for(int j = 0; j < COLUNAS; j++){
-
-            if(*(*(matriz+i)+j) % 2){
-                impar = *(*(matriz+i)+j);
-
-                if(*vetor == NULL){
-                    *vetor = (int*)calloc(1, sizeof(int));
-                    *(*vetor) = impar;
-
-                } else {
-                    *vetor = (int*)realloc(*vetor, sizeof(int)*(impares+1));
-                    *(*vetor+impares) = impar;
-                }
-
-                impares++;
-            }
-        }
-    }
-}
-
-void mostrar_vetor(int *vetor, int impares){
-    printf("Vetor de impares: ");
-    for(int i = 0; i < impares; i++){
-        printf("%i ", *(vetor+i));
-    }
     printf("\n");
+    printf("1. Criar registro;\n");
+    printf("2. Listar todos os registros cadastrados;\n");
+    printf("0. Sair.\n");
+    printf(":::: ");
+    scanf("%i", &opc);
+    getchar();
+    printf("\n");
+
+    return opc;
 }
 
-void sucessores_txt(int* vetor, int impares){
-    FILE *fp = NULL;
+void retirar_enter(char* str){
+    *(str + strlen(str)-1) = '\0';
+}
 
-    fp = fopen("sucessores.txt", "w");
+funcionario_t* novo_funcionario(){
+    funcionario_t* novo_funcionario = NULL;
 
-    for(int i = 0; i < impares; i++){
-        fprintf(fp, "%i\n", *(vetor+i)+1);
+    novo_funcionario = calloc(1, sizeof(funcionario_t));
+
+    // rand() % (limite superior - limite inferior + 1) + limite inferior
+    // rand() % (9999 - 1000 + 1) + 1000
+    novo_funcionario->identificacao = rand() % 9000 + 1000; // gera um número de 0 a 8999 e aí soma 1000
+
+    printf("Qual o nome desse funcionario? ");
+    fgets(novo_funcionario->nome, T_STR, stdin);
+    retirar_enter(novo_funcionario->nome);
+    
+    printf("Qual o salario desse funcionario? R$");
+    scanf("%f", &novo_funcionario->salario);
+    getchar();
+
+    novo_funcionario->proximo = NULL;
+
+    return novo_funcionario;
+
+}
+
+funcionario_t* funcionario_final(funcionario_t* lista){
+    while(lista){
+        if(!lista->proximo)
+            return lista;
+
+        lista = lista->proximo;
+    }
+
+    return NULL;
+}
+
+void inserir_funcionario(funcionario_t* funcionario, funcionario_t** lista, bool pelo_inicio){
+    funcionario_t* func_final = funcionario_final(*lista);
+
+    if(!*lista || !func_final){ // lista vazia ou não tem último funcionário
+        *lista = funcionario;
+        return;
     }
     
+    if(pelo_inicio){
+        
+        funcionario->proximo = *lista;
+        *lista = funcionario;
+        
+        return;
+    }
+
+    if(func_final)
+        func_final->proximo = funcionario;
+
+}
+
+void listar_funcionarios(funcionario_t *lista, FILE* fp){
+    while(lista){
+        fprintf(fp, "Identificacao........................ %u\n",lista->identificacao);
+        fprintf(fp, "Nome................................. %s\n", lista->nome);
+        fprintf(fp, "Salario.............................. R$%.2f\n", lista->salario);
+        fprintf(fp, "\n");
+
+        lista = lista->proximo;
+    }
+}
+
+void salvar_arquivo_bin(funcionario_t* lista){
+    FILE* fp = NULL;
+
+    fp = fopen("registros.bin", "wb");
+
+    if(!fp){
+        printf("Erro ao tentar abrir arquivo bin");
+        return;
+    }
+
+    while(lista){
+        fwrite(lista, sizeof(funcionario_t), 1, fp);
+        lista = lista->proximo;
+    }
+
+    fclose(fp);
+}
+
+void ler_arquivo_bin(funcionario_t** lista){
+    FILE* fp = NULL;
+    funcionario_t *funcionario = NULL;
+
+    fp = fopen("registros.bin", "rb");
+
+    if(!fp){
+        printf("Erro ao tentar abrir arquivo bin");
+        return;
+    }
+
+    while(!feof(fp)){
+        funcionario = calloc(1, sizeof(funcionario_t));
+        fread(funcionario, sizeof(funcionario_t), 1, fp);
+        funcionario->proximo = NULL;
+
+        if (!feof(fp)){
+            inserir_funcionario(funcionario, lista, false);
+        } else {
+            free(funcionario);
+        }
+    }
+
     fclose(fp);
 }
